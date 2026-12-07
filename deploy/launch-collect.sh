@@ -3,6 +3,19 @@
 # advance the virtual shadow pilot. No inference, wallet or trading credentials.
 # Run by crypto-launch-collect.service.
 set -euo pipefail
+# Failed passes went unnoticed for days twice. Optional root-only
+# /opt/crypto-launch/telegram.env sets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+notify() {
+  local rc=$? env=/opt/crypto-launch/telegram.env
+  [ "$rc" -eq 0 ] || [ ! -r "$env" ] && return 0
+  # shellcheck disable=SC1090
+  . "$env"
+  [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ] || return 0
+  curl -fsS --max-time 20 -o /dev/null --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+    --data-urlencode "text=crypto-launch pass failed (exit $rc) at $(date -u +%FT%TZ). See: journalctl -u crypto-launch-collect.service" \
+    "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" || echo "telegram notify failed" >&2
+}
+trap notify EXIT
 cd /opt/crypto-launch/repo
 image=$(cat /opt/crypto-launch/image)
 spider=${SPIDER_IMAGE:-ghcr.io/rizz404/ana-scout:sha-c1ce8569c15eaa1685ad2488a9293ac041411150}
@@ -35,7 +48,7 @@ for source in curve dex cex presale; do
 done
 run -action report -archive /var/lib/launch/research > "$reports/report-$stamp.json"
 ln -sfn "report-$stamp.json" "$reports/latest.json"
-# No-AI baseline pilot launch-pilot-v1: virtual entries/exits on live quotes only.
+# No-AI baseline shadow pilot (version in internal/launch/shadow.go): virtual entries/exits on live quotes only.
 if run -action shadow -archive /var/lib/launch/research > "$reports/shadow-$stamp.json"; then
   ln -sfn "shadow-$stamp.json" "$reports/shadow-latest.json"
 else
