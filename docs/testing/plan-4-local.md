@@ -215,7 +215,19 @@ hari data sehat.
 Perbaikan: kuota arsip riset dinaikkan ke `catalyst.DefaultArchiveBytes` (2 GiB).
 Dengan laju sekarang, kuota ini cukup sekitar 2,5 bulan; retensi bukti tetap
 belum ada. Build dan test `./cmd/launch ./internal/launch ./internal/catalyst`
-lulus lokal. Belum di-deploy ke server.
+lulus lokal.
+
+Deploy atas izin user: commit `73a6812`–`bd18642` di-push, image
+`crypto-launch:sha-bd18642` di-build di server. Pass timer 04:07Z selesai
+`Result=success` pukul 04:23Z. Pada pass itu:
+- **Pilot v3 T0 2026-12-07T04:23:37Z**, entry baru sampai 2026-12-21T04:23Z.
+  Pass pertama membuka `MINIMAXBUSDT` (14,20) dan `MONUSDT` (24,71).
+- Journal v2 tidak diteruskan: berhenti di `sequence` 39 tanpa event stop,
+  dengan `ARTYBUSDT` dan `FRHCBUSDT` masih tercatat terbuka.
+- Arsip 306 MB dari kuota 2 GiB.
+
+`deploy/launch-collect.sh` kini mengirim pesan Telegram bila pass gagal, tetapi
+hanya jika `/opt/crypto-launch/telegram.env` ada. File itu belum dibuat.
 
 ### CI hijau dan pilot shadow dimulai (14 November, malam)
 

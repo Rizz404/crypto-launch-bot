@@ -89,7 +89,10 @@ GPT-6.1 Sol, Gemini 3.1 Pro, lalu Sonnet lewat OpenRouter. Prompt
 
 > **Update 7 Desember:** semua pass server gagal sejak 27 November 16:17Z karena
 > kuota arsip 256 MiB penuh. Pilot v2 hanya punya 6 dari 14 hari data sehat.
-> Perbaikan kuota sudah ada di kode tetapi belum di-deploy. Rincian di
+> Kuota dinaikkan ke 2 GiB dan sudah di-deploy. **Pilot v3 dimulai
+> 7 Desember 04:23Z** dengan angka yang sama; entry baru sampai 21 Desember.
+> Notifikasi Telegram tersedia tetapi belum aktif sampai
+> `/opt/crypto-launch/telegram.env` dibuat. Rincian di
 > [checkpoint](testing/plan-4-local.md#kuota-arsip-penuh--7-desember-2026).
 > Angka di bawah adalah posisi 26 November.
 

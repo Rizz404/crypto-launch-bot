@@ -48,6 +48,11 @@ ada dengan container berhenti `crypto-launch-pin` dan `crypto-launch-spider-pin`
 Jangan hapus container itu. Kalau image tetap hilang, pass berikutnya membangunnya
 ulang dari commit di `/opt/crypto-launch/image`.
 
+Notifikasi kegagalan pass bersifat opsional. Script membaca
+`/opt/crypto-launch/telegram.env` (root, 0600) berisi `TELEGRAM_BOT_TOKEN` dan
+`TELEGRAM_CHAT_ID`, lalu mengirim satu pesan bila pass selesai dengan exit selain 0.
+Tanpa file itu tidak ada notifikasi.
+
 Status cepat:
 
 ```sh
