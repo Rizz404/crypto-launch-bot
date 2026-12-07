@@ -18,9 +18,11 @@ import (
 // shadow book is a deterministic no-AI baseline: it records what policy would buy
 // at live quotes and marks it with live sell quotes. It never signs or sends anything.
 // v2 keeps v1's numbers; v1 missed its own 72h stop during a 5.5-day host outage
-// because it only checked degradation when a pass ran. Each version has its own journal.
-const ShadowVersion = "launch-pilot-v2"
-const shadowJournal = "launch-shadow-v2"
+// because it only checked degradation when a pass ran. v3 keeps the same numbers again;
+// v2 lost 8 of its 14 days when the 256 MiB archive quota stopped every pass from
+// 2026-11-27. Each version has its own journal.
+const ShadowVersion = "launch-pilot-v3"
+const shadowJournal = "launch-shadow-v3"
 
 const (
 	shadowDays        = 14

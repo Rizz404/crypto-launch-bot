@@ -77,6 +77,13 @@ bukti, bukan hasil pilot.
 
 Journal v2: `launch-shadow-v2`, T0 baru pada pass v2 pertama.
 
+**v2 dibatalkan, bukan dinilai.** Kuota arsip 256 MiB penuh, sehingga semua pass
+gagal dari 27 November 16:17Z. v2 hanya punya 6 dari 14 hari data sehat. Journal
+`launch-shadow-v2` (39 record) disimpan sebagai bukti.
+
+**v3 memakai angka yang sama** dengan kuota arsip 2 GiB dan notifikasi Telegram
+saat pass gagal. Journal `launch-shadow-v3`, T0 pada pass v3 pertama.
+
 | Parameter | Nilai |
 |---|---|
 | T0 | Pass `shadow` pertama versi tersebut di server (journal `launch-shadow-v2` untuk v2) |
