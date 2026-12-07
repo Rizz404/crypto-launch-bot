@@ -12,6 +12,7 @@ dengan tahap `P4-*` presale.
 
 | Dokumen | Isi |
 |---|---|
+| [Ringkasan status](project-status.md) | Gambaran proyek dan posisi pengerjaan per 26 November |
 | [Plan 4](plan-4.md) | Fase implementasi dan gerbang penerimaan |
 | [Handover agent](handover-agent.md) | Keputusan terbaru, kondisi kode dan batas tindakan |
 | [Strategi presale/listing](presale-strategy.md) | Universe, discovery, tesis dan lifecycle |

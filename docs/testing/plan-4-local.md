@@ -178,6 +178,45 @@ pemulihan dan tetap terbuka di journal v1. Equity akhir v1 998,82. Salinan:
 
 Cron prune milik host tidak diubah karena juga melayani layanan lain di server.
 
+### Pemeriksaan pilot v2 — 26 November 2026
+
+Pemeriksaan read-only pukul 03:20Z. Journal shadow `sequence` 29 dan
+`last_healthy_at` 2026-11-26T00:18Z, sesuai satu pass per 4 jam sejak T0 tanpa
+celah. Journal systemd hanya tersimpan sejak boot 22 November 22:33Z; dalam
+rentang itu 19 dari 19 pass berakhir sukses. Image `crypto-launch:sha-c64c176`
+dan kedua container pin masih ada, jadi prune harian tidak mengulang gangguan.
+
+Posisi (bukti, bukan penilaian):
+- `EWJBUSDT` keluar 24,61 dari biaya 24,26 dan `EWTBUSDT` keluar 26,45 dari biaya
+  24,43. Keduanya masuk 21 November 20:16Z dan keluar lewat `max_hold_72h`.
+- `ARTYBUSDT` (biaya 22,88, mark 23,77) dan `FRHCBUSDT` (biaya 5,60, mark 5,77)
+  terbuka sejak 25 November 12:22Z.
+- Equity 1.003,43, peak 1.004,45, kas 973,90.
+
+Sepuluh kandidat dilewati dengan `paper halt or exposure limit`. Semuanya muncul
+saat dua posisi terbuka, jadi ini batas `max_exposures: 2` yang disengaja, bukan
+halt.
+
+### Kuota arsip penuh — 7 Desember 2026
+
+Pemeriksaan pukul 03:58Z menemukan semua pass gagal sejak 27 November 16:17Z
+dengan `archive disk quota reached; new research paused`. Arsip server mencapai
+kuota 256 MiB yang di-hardcode di `cmd/launch`. Isinya terutama `launch-raw`
+(216 MB, sekitar 1.580 record per hari) dan `launch-web` (79 MB). Disk host
+masih 189 GB kosong. Lagi-lagi tidak ada notifikasi.
+
+Journal v2 berhenti di `sequence` 39, `last_healthy_at` 27 November 12:22Z,
+equity 1.003,82. `ARTYBUSDT` dan `FRHCBUSDT` masih tercatat terbuka, padahal
+batas 72 jamnya lewat 28 November. Jendela entry v2 sudah habis 5 Desember.
+Pass sehat berikutnya akan menghentikan v2 dengan `sources_degraded_72h` dan
+menutup kedua posisi itu dengan harga hari itu. Jadi v2 hanya punya 6 dari 14
+hari data sehat.
+
+Perbaikan: kuota arsip riset dinaikkan ke `catalyst.DefaultArchiveBytes` (2 GiB).
+Dengan laju sekarang, kuota ini cukup sekitar 2,5 bulan; retensi bukti tetap
+belum ada. Build dan test `./cmd/launch ./internal/launch ./internal/catalyst`
+lulus lokal. Belum di-deploy ke server.
+
 ### CI hijau dan pilot shadow dimulai (14 November, malam)
 
 - CI run `43613585398` hijau di semua job untuk pertama kali sejak 12 November,
