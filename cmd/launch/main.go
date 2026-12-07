@@ -50,7 +50,9 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	archive := catalyst.Archive{Dir: resolved, MaxBytes: 256 << 20}
+	// shortcut: evidence is never pruned; the server archive grows ~27 MB/day, so 2 GiB
+	// lasts ~2.5 months. Add retention or a bigger quota before it fills again.
+	archive := catalyst.Archive{Dir: resolved, MaxBytes: catalyst.DefaultArchiveBytes}
 	if *action == "replay-paper" || *action == "paper-report" {
 		if *paperDir == "" {
 			return errors.New("paper archive path required")

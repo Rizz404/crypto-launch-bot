@@ -115,7 +115,7 @@ Cakupan parsial selalu dilaporkan sebagai gap.
 
 Maksimal 160 request API, jarak 2,1 detik antarpanggilan, deadline keseluruhan
 12 menit, cooldown per sumber lima menit. Respons API maksimal 4 MiB dan
-record tetap tunduk batas arsip 8 MiB. Kuota arsip 256 MiB menghentikan penulisan
+record tetap tunduk batas arsip 8 MiB. Kuota arsip riset 2 GiB (256 MiB sampai 7 Desember 2026) menghentikan penulisan
 baru, tidak menghapus bukti. Ini budget development, belum kapasitas VPS yang
 diukur atau jadwal daemon. Jangan menafsirkan cooldown sebagai SLA freshness.
 
